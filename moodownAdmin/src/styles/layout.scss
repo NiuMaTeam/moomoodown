@@ -1,0 +1,49 @@
+.admin-shell {
+  .work-tabs {
+    display: flex;
+    height: 46px;
+    padding: 0 20px 10px;
+    align-items: center;
+    background: rgb(var(--v-theme-background));
+    user-select: none;
+  }
+
+  .work-tabs .v-tabs { min-width: 0; }
+  .work-tabs .v-slide-group__content { align-items: center; }
+  .admin-header { box-shadow: 0 1px 0 var(--admin-border); }
+  .sidebar-menu .v-list-item { transition: color .18s ease, background .18s ease; }
+
+  .work-tabs.tab-card {
+    height: 44px;
+    padding: 4px 20px;
+    border-bottom: 1px solid var(--admin-border);
+    background: rgb(var(--v-theme-surface));
+  }
+
+  .work-tabs.tab-google {
+    height: 44px;
+    padding: 5px 20px 0;
+    border-bottom: 1px solid var(--admin-border);
+    background: rgb(var(--v-theme-surface));
+  }
+}
+
+@media (max-width: 960px) {
+  .admin-shell .work-tabs { height: 42px; padding-inline: 8px; }
+}
+
+.settings-dialog {
+  height: 100%;
+  max-height: 100% !important;
+  margin: 0 0 0 auto !important;
+  align-items: stretch;
+}
+
+.category-form-dialog,
+.user-detail-dialog,
+.order-detail-dialog {
+  height: 100%;
+  max-height: 100% !important;
+  margin: 0 0 0 auto !important;
+  align-items: stretch;
+}

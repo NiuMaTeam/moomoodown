@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="672" viewBox="0 0 448 672" fill="none" role="img" aria-label="Db`Mþ">
+  <defs>
+    <linearGradient id="bg" x1="64" y1="24" x2="400" y2="640" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E8EEF7"/>
+      <stop offset="1" stop-color="#D5E0F0"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="112" y1="180" x2="336" y2="500" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F7FAFF"/>
+      <stop offset="1" stop-color="#EEF3FA"/>
+    </linearGradient>
+  </defs>
+  <rect width="448" height="672" rx="28" fill="url(#bg)"/>
+  <rect x="36" y="36" width="376" height="600" rx="22" fill="url(#panel)" stroke="#C9D6E8" stroke-width="2"/>
+  <circle cx="224" cy="268" r="54" fill="#D7E4F5"/>
+  <path d="M196 286c10-18 22-28 28-28s18 10 28 28c4 7 2 18-8 22h-40c-10-4-12-15-8-22Z" fill="#9BB4D4"/>
+  <circle cx="224" cy="246" r="18" fill="#9BB4D4"/>
+  <rect x="128" y="360" width="192" height="16" rx="8" fill="#C2D2E6"/>
+  <rect x="152" y="392" width="144" height="12" rx="6" fill="#D4E0EF"/>
+  <rect x="168" y="422" width="112" height="12" rx="6" fill="#D4E0EF"/>
+  <text x="224" y="500" text-anchor="middle" fill="#7A8FA8" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="22" font-weight="600">b`M</text>
+</svg>

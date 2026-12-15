@@ -1,0 +1,8 @@
+export * from './config/registry'
+export { default as InteractionWidget } from './widgets/InteractionWidget.vue'
+export { default as RankingWidget } from './widgets/RankingWidget.vue'
+export { default as ContentWidget } from './widgets/ContentWidget.vue'
+export { default as ResourceInfoWidget } from './widgets/ResourceInfoWidget.vue'
+export { default as FileTreeWidget } from './widgets/FileTreeWidget.vue'
+export { default as DetailLayoutShell } from './layout/DetailLayoutShell.vue'
+export { default as DetailWidgetRenderer } from './DetailWidgetRenderer.vue'

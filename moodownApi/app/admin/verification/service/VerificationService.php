@@ -1,0 +1,18 @@
+<?php
+namespace app\admin\verification\service;
+use app\common\BasicService;
+use app\common\exception\BusinessException;
+use app\common\model\VerificationType;
+use app\common\model\UserVerificationApplication;
+class VerificationService extends BasicService
+{
+    public function types(): array { return VerificationType::query()->with('iconFile')->orderBy('sort')->orderBy('id')->get()->map(fn($x)=>$this->typeRow($x))->values()->all(); }
+    public function storeType(array $p): array { if(VerificationType::query()->where('code',$p['code'])->exists())throw new BusinessException('认证标识已存在',42271); return $this->typeRow(VerificationType::query()->create($this->normalizeType($p))->load('iconFile')); }
+    public function updateType(int $id,array $p): array { $row=VerificationType::query()->find($id); if(!$row)throw new BusinessException('认证类型不存在',40471); if(VerificationType::query()->where('code',$p['code'])->where('id','<>',$id)->exists())throw new BusinessException('认证标识已存在',42271); $row->fill($this->normalizeType($p))->save(); return $this->typeRow($row->load('iconFile')); }
+    public function destroyType(int $id): void { $row=VerificationType::query()->find($id); if(!$row)return; if($row->applications()->exists())throw new BusinessException('该认证类型已有申请记录，不能删除，可改为停用',42272); $row->delete(); }
+    public function applications(array $p): array { $page=(int)($p['page']??1);$size=(int)($p['page_size']??20);$q=UserVerificationApplication::query()->with(['user.avatarFile','type.iconFile'])->orderByDesc('id');if(!empty($p['status']))$q->where('status',$p['status']);$r=$q->paginate($size,['*'],'page',$page);return ['items'=>collect($r->items())->map(fn($x)=>$this->applicationRow($x))->values()->all(),'page'=>$page,'page_size'=>$size,'total'=>(int)$r->total()]; }
+    public function review(int $id,array $p,int $adminId): array { $row=UserVerificationApplication::query()->find($id);if(!$row)throw new BusinessException('认证申请不存在',40472);if($p['status']==='approved'){UserVerificationApplication::query()->where('user_id',$row->user_id)->where('status','approved')->where('id','<>',$id)->update(['status'=>'rejected','review_note'=>'已由新的认证替代']);}$row->status=$p['status'];$row->review_note=trim((string)($p['review_note']??''));$row->reviewed_by=$adminId?:null;$row->reviewed_at=date('Y-m-d H:i:s');$row->save();return $this->applicationRow($row->load(['user.avatarFile','type.iconFile'])); }
+    private function normalizeType(array $p): array{return ['name'=>trim($p['name']),'code'=>trim($p['code']),'description'=>trim((string)($p['description']??'')),'requirements'=>trim((string)($p['requirements']??'')),'icon_file_id'=>$p['icon_file_id']??null,'status'=>(int)($p['status']??1),'sort'=>(int)($p['sort']??0)];}
+    private function typeRow($x): array{return ['id'=>(int)$x->id,'name'=>(string)$x->name,'code'=>(string)$x->code,'description'=>(string)$x->description,'requirements'=>(string)$x->requirements,'icon_file_id'=>$x->icon_file_id?(int)$x->icon_file_id:null,'icon_url'=>(string)($x->iconFile?->url??''),'status'=>(int)$x->status,'sort'=>(int)$x->sort];}
+    private function applicationRow($x): array{return ['id'=>(int)$x->id,'user_id'=>(int)$x->user_id,'user_name'=>(string)($x->user?->nickname?:$x->user?->username?:''),'avatar_url'=>(string)($x->user?->avatarFile?->url??''),'type_name'=>(string)($x->type?->name??''),'icon_url'=>(string)($x->type?->iconFile?->url??''),'real_name'=>(string)$x->real_name,'contact'=>(string)$x->contact,'statement'=>(string)$x->statement,'status'=>(string)$x->status,'review_note'=>(string)$x->review_note,'created_at'=>(string)$x->created_at,'reviewed_at'=>$x->reviewed_at?(string)$x->reviewed_at:null];}
+}

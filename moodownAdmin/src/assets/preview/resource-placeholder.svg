@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-labelledby="title desc">
+  <title id="title">资源封面占位图</title><desc id="desc">无封面资源的默认图片</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eaf3ff"/><stop offset="1" stop-color="#f5efff"/></linearGradient>
+    <linearGradient id="mark" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4388f5"/><stop offset="1" stop-color="#7767ed"/></linearGradient>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="2" fill="#6f8fc4" opacity=".12"/></pattern>
+  </defs>
+  <rect width="800" height="500" rx="28" fill="url(#bg)"/><rect width="800" height="500" fill="url(#dots)"/>
+  <circle cx="400" cy="220" r="92" fill="#fff" opacity=".76"/><path d="M349 181h102a14 14 0 0 1 14 14v72a14 14 0 0 1-14 14H349a14 14 0 0 1-14-14v-72a14 14 0 0 1 14-14Z" fill="none" stroke="url(#mark)" stroke-width="13"/>
+  <path d="m353 260 35-35 26 25 18-18 33 30" fill="none" stroke="url(#mark)" stroke-linecap="round" stroke-linejoin="round" stroke-width="13"/><circle cx="430" cy="210" r="12" fill="#5e7ef0"/>
+  <text x="400" y="354" text-anchor="middle" fill="#425777" font-family="Arial,'Microsoft YaHei',sans-serif" font-size="28" font-weight="700" letter-spacing="3">MOODOWN RESOURCE</text>
+  <text x="400" y="392" text-anchor="middle" fill="#7c8da6" font-family="Arial,'Microsoft YaHei',sans-serif" font-size="18">暂无封面</text>
+</svg>

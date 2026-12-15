@@ -1,0 +1,48 @@
+# 依赖
+node_modules/
+vendor/
+
+# 构建产物
+.nuxt/
+.output/
+.nitro/
+.cache/
+dist/
+dist-ssr/
+
+# 运行时与日志
+runtime/
+logs/
+*.log
+
+# 用户上传文件
+public/uploads/
+
+# 环境变量：只提交示例文件
+.env
+.env.local
+.env.*.local
+.env.production
+!**/.env.example
+!**/.env.*.example
+
+# 数据库备份
+db-backups/
+
+# 密钥与证书
+*.pem
+*.key
+.codex_deploy_key*
+id_rsa*
+
+# 安装锁
+install/install.lock
+
+# 编辑器与系统文件
+.idea/
+.vscode/
+.cursor/
+.qoder/
+.DS_Store
+Thumbs.db
+desktop.ini

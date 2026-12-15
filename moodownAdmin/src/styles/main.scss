@@ -1,0 +1,179 @@
+:root {
+  --admin-border: rgba(120, 130, 157, .18);
+  --admin-muted: #78829d;
+  --admin-heading: #071437;
+  --admin-radius: 10px;
+  --admin-shadow: 0 3px 12px rgba(25, 33, 61, .035);
+  --admin-font-xs: 11px;
+  --admin-font-sm: 12px;
+  --admin-font-md: 13px;
+  --admin-font-lg: 15px;
+  --admin-font-xl: 20px;
+  --admin-line-compact: 1.35;
+  --admin-line-normal: 1.55;
+}
+.v-theme--moodownDark {
+  --admin-border: rgba(255, 255, 255, .09);
+  --admin-muted: #9297a6;
+  --admin-heading: #f5f5f5;
+  --admin-shadow: none;
+}
+* { box-sizing: border-box; }
+html { overflow-y: auto; }
+body { margin: 0; color: rgb(var(--v-theme-on-background)); font-family: "Alibaba PuHuiTi 3.0", "Alibaba PuHuiTi", Inter, "PingFang SC", "Microsoft YaHei", sans-serif; }
+button, input, textarea, select { font: inherit; }
+
+/* Vuetify typography compatibility
+ * Keep controls and teleported overlays aligned with the admin type scale.
+ */
+.v-btn {
+  font-family: inherit;
+  font-size: var(--admin-font-sm);
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.v-field,
+.v-field input,
+.v-field textarea,
+.v-field__input,
+.v-select__selection,
+.v-select__selection-text {
+  font-family: inherit;
+  font-size: var(--admin-font-sm);
+  letter-spacing: 0;
+}
+.v-field-label,
+.v-label,
+.v-selection-control .v-label {
+  font-family: inherit;
+  font-size: var(--admin-font-sm);
+  line-height: var(--admin-line-normal);
+  letter-spacing: 0;
+}
+.v-selection-control {
+  min-height: 32px;
+}
+.v-switch .v-selection-control {
+  align-items: center;
+}
+.v-switch .v-switch__track,
+.v-switch .v-switch__thumb {
+  transition-duration: .18s;
+}
+
+/* Admin switch contract
+ * - Table / inline status: density="compact", 禁止 inset
+ * - Form settings rows: density="compact"
+ * - Do not override inset track vars (易导致拇指错位变形)
+ */
+.v-switch {
+  flex: none;
+}
+.v-switch.v-input--density-compact {
+  --v-input-control-height: 28px;
+  --v-switch-scale: 1;
+}
+.v-switch.v-input--density-compact .v-selection-control {
+  min-height: 28px;
+}
+.v-switch.v-input--density-compact:not(.v-switch--inset) {
+  --v-switch-track-width: 36px;
+  --v-switch-track-height: 20px;
+  --v-switch-thumb-height: 16px;
+  --v-switch-thumb-width: 16px;
+}
+.v-data-table .v-switch,
+.v-data-table .v-selection-control {
+  margin-inline: auto;
+}
+.v-data-table .v-switch .v-selection-control {
+  justify-content: center;
+}
+.v-overlay-container .v-list,
+.v-overlay-container .v-list-item,
+.v-overlay-container .v-list-item-title,
+.v-overlay-container .v-list-item-subtitle {
+  font-family: inherit;
+  letter-spacing: 0;
+}
+.v-overlay-container .v-list-item {
+  font-size: var(--admin-font-sm);
+}
+.v-overlay-container .v-list-item-title {
+  font-size: var(--admin-font-sm);
+  font-weight: 500;
+  line-height: var(--admin-line-compact);
+}
+.v-overlay-container .v-list-item-subtitle {
+  font-size: var(--admin-font-xs);
+  line-height: var(--admin-line-normal);
+}
+.v-chip,
+.v-data-table,
+.v-data-table-footer,
+.v-pagination {
+  font-family: inherit;
+  letter-spacing: 0;
+}
+.v-data-table-footer {
+  font-size: var(--admin-font-xs);
+}
+.v-messages__message {
+  font-family: inherit;
+  font-size: var(--admin-font-xs);
+  line-height: var(--admin-line-compact);
+}
+
+/* Admin form sizing contract
+ * Apply .admin-form to dialogs / drawers / settings pages with editable fields.
+ *
+ * Density:
+ * - Form fields: density="comfortable" (+ this 40px height contract)
+ * - Search filters / table tools: density="compact"
+ * - Switches: always density="compact", never inset in tables
+ */
+.admin-form .v-input:not(.v-textarea) .v-field__input {
+  min-height: 40px;
+  padding-top: 7px;
+  padding-bottom: 7px;
+}
+.admin-form .v-textarea .v-field__input {
+  padding-top: 9px;
+  padding-bottom: 9px;
+  line-height: var(--admin-line-normal);
+}
+.admin-form .v-field__prepend-inner,
+.admin-form .v-field__append-inner {
+  min-height: 40px;
+  padding-top: 0;
+  align-items: center;
+}
+.admin-form .v-input { margin-bottom: 2px; }
+.admin-form .icon-picker-trigger { height: 40px !important; }
+.admin-form .v-card-title { font-size: var(--admin-font-lg); font-weight: 650; }
+.admin-form .v-card-actions .v-btn { min-width: 72px; height: 36px; }
+.admin-form .v-switch {
+  --v-input-control-height: 28px;
+}
+.admin-form .v-switch .v-selection-control {
+  min-height: 28px;
+}
+
+/* Compact empty state used inside admin panels and tables. */
+.admin-empty-state { min-height: 180px; padding: 24px 16px !important; }
+.admin-empty-state .v-empty-state__media { margin-bottom: 8px; }
+.admin-empty-state .v-empty-state__media .v-icon { font-size: 34px !important; width: 34px !important; height: 34px !important; }
+.admin-empty-state .v-empty-state__title { font-size: var(--admin-font-md); font-weight: 600; }
+.admin-empty-state .v-empty-state__text { font-size: var(--admin-font-xs); }
+.page-fade-enter-active, .page-fade-leave-active { transition: opacity .18s ease, transform .18s ease; }
+.page-fade-enter-from { opacity: 0; transform: translateY(5px); }
+.page-fade-leave-to { opacity: 0; transform: translateY(-3px); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+html::view-transition-old(root), html::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+html.theme-to-dark::view-transition-old(root) { z-index: 1; }
+html.theme-to-dark::view-transition-new(root) { z-index: 9999; }
+html.theme-to-light::view-transition-old(root) { z-index: 9999; }
+html.theme-to-light::view-transition-new(root) { z-index: 1; }
+html.theme-switching *, html.theme-switching *::before, html.theme-switching *::after { transition: none !important; }
