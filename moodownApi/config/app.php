@@ -15,7 +15,8 @@
 use support\Request;
 
 return [
-    'debug' => true,
+    // 生产环境务必保持 false：为 true 时接口会把异常堆栈和框架信息直接返回给客户端
+    'debug' => (bool) env('APP_DEBUG', false),
     // PHP 8.4 + 部分第三方库（如 qiniu）会产生 E_DEPRECATED，开发启动时屏蔽
     'error_reporting' => E_ALL & ~E_DEPRECATED & ~E_USER_DEPRECATED,
     'default_timezone' => 'Asia/Shanghai',

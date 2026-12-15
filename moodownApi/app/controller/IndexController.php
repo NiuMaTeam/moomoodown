@@ -3,40 +3,40 @@
 namespace app\controller;
 
 use support\Request;
+use support\Response;
 
+/**
+ * 站点根路径与默认路由的兜底响应。
+ *
+ * 不返回任何框架欢迎页或版本信息，避免暴露后端技术栈；
+ * 对外只暴露一个最小健康检查载荷，其余默认路由一律 404。
+ */
 class IndexController
 {
-    public function index(Request $request)
+    public function index(Request $request): Response
     {
-        return <<<EOF
-<style>
-  * {
-    padding: 0;
-    margin: 0;
-  }
-  iframe {
-    border: none;
-    overflow: scroll;
-  }
-</style>
-<iframe
-  src="https://www.workerman.net/wellcome"
-  width="100%"
-  height="100%"
-  allow="clipboard-write"
-  sandbox="allow-scripts allow-same-origin allow-popups allow-downloads"
-></iframe>
-EOF;
+        return json([
+            'code' => 0,
+            'message' => 'ok',
+            'data' => [
+                'service' => 'moodown-api',
+                'status' => 'running',
+            ],
+        ]);
     }
 
-    public function view(Request $request)
+    public function view(Request $request): Response
     {
-        return view('index/view', ['name' => 'webman']);
+        return $this->notFound();
     }
 
-    public function json(Request $request)
+    public function json(Request $request): Response
     {
-        return json(['code' => 0, 'msg' => 'ok']);
+        return $this->index($request);
     }
 
+    protected function notFound(): Response
+    {
+        return json(['code' => 40401, 'message' => '接口不存在'])->withStatus(404);
+    }
 }
