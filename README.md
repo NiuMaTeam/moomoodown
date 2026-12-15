@@ -24,6 +24,26 @@
 - 用户中心：收藏、下载记录、消息中心、实名认证、钱包与提现
 - 安全防护：登录失败计数与锁定、图形验证码、操作审计日志
 
+## 界面预览
+
+<p align="center">
+  <img src="docs/screenshots/home.png" width="49%" alt="前台首页">
+  <img src="docs/screenshots/login.png" width="49%" alt="前台登录 / 注册">
+</p>
+<p align="center"><sub>前台首页（公告弹窗可后台配置）· 登录 / 注册弹窗</sub></p>
+
+<p align="center">
+  <img src="docs/screenshots/profile.png" width="49%" alt="用户主页">
+  <img src="docs/screenshots/reader-unlock.png" width="49%" alt="连载章节解锁">
+</p>
+<p align="center"><sub>用户主页与作品列表 · 连载章节的登录 / 会员解锁拦截</sub></p>
+
+<p align="center">
+  <img src="docs/screenshots/admin-workbench.png" width="49%" alt="后台工作台">
+  <img src="docs/screenshots/admin-login.png" width="49%" alt="后台登录">
+</p>
+<p align="center"><sub>后台工作台（实时指标与待办）· 后台登录</sub></p>
+
 ## 技术栈
 
 PHP 8.1+ · Webman · MySQL 8 · Redis · Nuxt 4 · Vue 3 · Vuetify · Vite
@@ -141,6 +161,7 @@ moodownApi/         API（Webman，端口 8787）
 packages/           前后台共享的详情页组件包
 install/            安装向导与初始 SQL
 deploy/             部署示例（nginx SPA 回退等）
+docs/               界面截图（README 引用）
 ```
 
 ## 部署提示
